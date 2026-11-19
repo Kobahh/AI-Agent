@@ -22,3 +22,10 @@ response = client.chat.completions.create(
         }
     ],
 )
+
+if response.usage is None:
+    raise RuntimeError("FAILED TO RETRIVE USAGE")
+
+print(f"Prompt tokens: {response.usage.prompt_tokens}")
+print(f"Response tokens: {response.usage.completion_tokens}")
+print(response.choices[0].message.content)
