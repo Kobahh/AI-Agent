@@ -31,7 +31,6 @@ response = client.chat.completions.create(
     tools=available_functions,
 )
 
-
 if response.usage is None:
     raise RuntimeError("Failed to retrieve usage data; the API request may have failed")
 

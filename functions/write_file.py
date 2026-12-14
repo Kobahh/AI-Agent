@@ -22,3 +22,25 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
 
     except Exception as e:
         return f"Error: {e}"
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Creates or overwrites a file with new text.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file to write, relative to working directory. For example, lorem.txt"
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The content to write to the file, replacing any existing contents. For example 'Hello, world!'"
+                },
+            },
+            "required": ["file_path", "content"],
+        },
+    }
+}
